@@ -6,6 +6,10 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.4.3]
+
+- Posters on the recently-watched and title cards have rounded top corners
+
 ## [1.4.2]
 
 - The wallpaper behind every screen is dimmed less, so it reads as the launcher's photo
