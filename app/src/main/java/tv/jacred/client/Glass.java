@@ -192,9 +192,11 @@ final class Glass {
                 return false;
             }
         }
-        // Let the lift draw over its neighbours instead of being cut off by the row.
-        if (view.getParent() instanceof ViewGroup) {
-            ((ViewGroup) view.getParent()).setClipChildren(false);
+        // Let the lift draw past its row and the screen's margins instead of being cut off.
+        // Every ancestor clips to its own bounds and padding, not just the parent.
+        for (ViewParent p = view.getParent(); p instanceof ViewGroup; p = p.getParent()) {
+            ((ViewGroup) p).setClipChildren(false);
+            ((ViewGroup) p).setClipToPadding(false);
         }
         return true;
     }
