@@ -357,8 +357,9 @@ public class MainActivity extends Activity {
             View card = inflater.inflate(R.layout.item_history, historyRow, false);
             ((TextView) card.findViewById(R.id.card_title)).setText(entry.title);
             ((TextView) card.findViewById(R.id.card_file)).setText(entry.fileName);
-            ImageLoader.load(card.findViewById(R.id.card_poster), entry.poster,
-                    R.drawable.poster_placeholder);
+            ImageView cardPoster = card.findViewById(R.id.card_poster);
+            Glass.roundTop(cardPoster);
+            ImageLoader.load(cardPoster, entry.poster, R.drawable.poster_placeholder);
             // Tap plays it again; holding OK opens the card's options.
             card.setOnClickListener(view -> replay(entry));
             card.setOnLongClickListener(view -> {
@@ -494,6 +495,7 @@ public class MainActivity extends Activity {
             title = card.findViewById(R.id.movie_title);
             meta = card.findViewById(R.id.movie_meta);
             poster = card.findViewById(R.id.movie_poster);
+            Glass.roundTop(poster);
         }
     }
 

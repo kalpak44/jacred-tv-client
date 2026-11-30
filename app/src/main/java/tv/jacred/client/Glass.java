@@ -10,7 +10,9 @@ import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.TransitionDrawable;
+import android.graphics.Outline;
 import android.view.View;
+import android.view.ViewOutlineProvider;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.AbsListView;
@@ -158,6 +160,24 @@ final class Glass {
                         newFocus.animate().scaleX(LIFT).scaleY(LIFT).setDuration(200).start();
                     }
                 });
+    }
+
+    /**
+     * Rounds a card's poster at the top, concentric with the card around it: the card's radius
+     * less the inset. The outline runs past the bottom edge, so the bottom corners stay square
+     * where the poster meets the title.
+     */
+    static void roundTop(View poster) {
+        final float radius = poster.getResources().getDimension(R.dimen.radius)
+                - poster.getResources().getDimension(R.dimen.space_s);
+        poster.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(),
+                        view.getHeight() + Math.round(radius), radius);
+            }
+        });
+        poster.setClipToOutline(true);
     }
 
     private static boolean liftable(View view, int maxWidth) {
