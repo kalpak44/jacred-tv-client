@@ -6,6 +6,10 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.4.1]
+
+- Recently watched holds the ten latest titles; an eleventh drops the oldest
+
 ## [1.4.0]
 
 - Frosted-glass look matching the tvhome launcher: every screen sits on the launcher's
