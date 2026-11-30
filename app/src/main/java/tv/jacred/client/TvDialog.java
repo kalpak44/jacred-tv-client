@@ -66,7 +66,7 @@ final class TvDialog {
         dialog = new Dialog(activity, android.R.style.Theme_Material_NoActionBar_Fullscreen);
         Window window = dialog.getWindow();
         if (window != null) {
-            window.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#C4061018")));
+            window.setBackgroundDrawable(new ColorDrawable(Color.parseColor("#99000000")));
         }
         View root = LayoutInflater.from(activity).inflate(R.layout.dialog_tv, null);
         dialog.setContentView(root);
@@ -117,7 +117,7 @@ final class TvDialog {
         } else {
             tick.setVisibility(View.VISIBLE);
             tick.setText(checked ? "✓" : "○");
-            tick.setTextColor(activity.getColor(checked ? R.color.mint : R.color.text_muted));
+            tick.setTextColor(activity.getColor(checked ? R.color.accent : R.color.text_muted));
         }
     }
 }

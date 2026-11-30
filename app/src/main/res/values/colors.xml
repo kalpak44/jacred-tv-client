@@ -1,37 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Frosted glass, matching the tvhome launcher: every screen sits on the launcher's wallpaper,
+  blurred and dimmed (see Glass), and every surface is a translucent white over it.
+-->
 <resources>
-    <!-- One accent only: on a dark ten-foot screen a second one competes with the focus
-         ring, which has to mean exactly one thing. -->
-    <color name="mint">#67F5D2</color>
-    <color name="button_text">#071621</color>
+    <!-- Focus is a near-white fill with dark text, as on the launcher's pills. It is the only
+         opaque light thing on screen, so it can only ever mean one thing. -->
+    <color name="focus">#F2FFFFFF</color>
+    <color name="button_text">#111111</color>
 
-    <!-- Surfaces, lightest last. A focused row is raised rather than tinted, so focus
-         stays legible on a panel with crushed blacks. -->
-    <color name="surface">#12233A</color>
-    <color name="surface_raised">#1B3047</color>
-    <color name="surface_focused">#24405C</color>
-    <color name="outline_colour">#27405A</color>
+    <!-- The launcher's accent: structure (labels, meta lines, the primary action's text),
+         never focus. -->
+    <color name="accent">#8FD3FF</color>
 
-    <color name="text_secondary">#D4DFEA</color>
-    <!-- Was #8192A6, which fell under 4.5:1 on this background and read as disabled
-         rather than secondary. -->
-    <color name="text_muted">#9BACC1</color>
+    <!-- Glass, lightest last. A focused row is raised rather than tinted, so focus stays
+         legible whatever the wallpaper behind it. -->
+    <color name="surface">#1AFFFFFF</color>
+    <color name="surface_raised">#24FFFFFF</color>
+    <color name="surface_focused">#38FFFFFF</color>
+    <color name="outline_colour">#26FFFFFF</color>
+
+    <color name="text_secondary">#E6FFFFFF</color>
+    <!-- Stays above 4.5:1 on the dimmed wallpaper; anything fainter reads as disabled. -->
+    <color name="text_muted">#A6FFFFFF</color>
     <color name="warning">#FFB4A2</color>
 
     <!-- Selected query text: the grey system highlight looks like a rendering fault here. -->
-    <color name="selection">#6625B49A</color>
+    <color name="selection">#668FD3FF</color>
 
     <!-- Metadata chips. Hue carries the meaning, so each stays distinct, but all sit at
-         one lightness so no single chip shouts over the title it describes. -->
+         one lightness so no single chip shouts over the title it describes. Each chip's
+         background is the same hue as a glass tint. -->
     <color name="chip_size_text">#67F5D2</color>
     <color name="chip_seed_text">#7FE8A6</color>
     <color name="chip_peer_text">#FF9A9A</color>
-    <color name="chip_date_text">#A8BACE</color>
+    <color name="chip_date_text">#C9D6E3</color>
     <color name="chip_quality_text">#8FBEFF</color>
     <color name="chip_voice_text">#C8AEFF</color>
     <color name="chip_quality_4k_text">#F7D070</color>
 
-    <!-- Amber, not mint: the update banner has to read as a notice rather than as
+    <!-- Amber, not the accent: the update banner has to read as a notice rather than as
          one more control in the row above it. -->
     <color name="update">#F7C948</color>
 </resources>

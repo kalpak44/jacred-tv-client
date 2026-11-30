@@ -74,6 +74,7 @@ public class ReleasesActivity extends Activity {
         super.onCreate(savedInstanceState);
         Ui.fullScreen(this);
         setContentView(R.layout.activity_releases);
+        Glass.apply(this);
         prefs = new Prefs(this);
         ImageLoader.init(this);
 

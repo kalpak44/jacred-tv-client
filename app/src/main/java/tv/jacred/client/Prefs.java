@@ -26,6 +26,8 @@ final class Prefs {
     static final String LANGUAGE = "language";
     static final String UPDATE_LATEST = "update_latest";
     static final String UPDATE_CHECKED = "update_checked";
+    /** The launcher wallpaper behind every screen; see {@link Glass}. */
+    static final String WALLPAPER = "wallpaper";
 
     private final SharedPreferences prefs;
 

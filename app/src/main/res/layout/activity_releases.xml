@@ -45,7 +45,7 @@
                 android:layout_marginTop="@dimen/space_xs"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/mint"
+                android:textColor="@color/accent"
                 android:textSize="@dimen/text_label" />
 
             <TextView

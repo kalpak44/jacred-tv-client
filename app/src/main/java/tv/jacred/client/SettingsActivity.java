@@ -42,6 +42,7 @@ public class SettingsActivity extends Activity {
         super.onCreate(savedInstanceState);
         Ui.fullScreen(this);
         setContentView(R.layout.activity_settings);
+        Glass.apply(this);
         prefs = new Prefs(this);
 
         apiField = findViewById(R.id.api_field);

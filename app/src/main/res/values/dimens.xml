@@ -30,13 +30,13 @@
     <dimen name="text_caption">14sp</dimen>
 
     <!-- Corner radii. Two values only: pills for chips, one radius for everything else. -->
-    <dimen name="radius">12dp</dimen>
+    <dimen name="radius">16dp</dimen>
     <dimen name="radius_pill">22dp</dimen>
 
     <!-- Focus ring. One width everywhere, so focus reads as the same thing on every
          control rather than as a property of the control it happens to be on. -->
     <dimen name="focus_ring">3dp</dimen>
-    <dimen name="outline">2dp</dimen>
+    <dimen name="outline">1dp</dimen>
 
     <!-- Control heights. A D-pad target wants bulk; these are the only three sizes. -->
     <dimen name="control_height">56dp</dimen>

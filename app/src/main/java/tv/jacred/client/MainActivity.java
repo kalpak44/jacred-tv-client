@@ -69,6 +69,8 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         Ui.fullScreen(this);
         setContentView(R.layout.activity_main);
+        Glass.remember(new Prefs(this), getIntent());
+        Glass.apply(this);
 
         prefs = new Prefs(this);
         builtInLanguage = prefs.language();
@@ -223,7 +225,7 @@ public class MainActivity extends Activity {
                 serverChip.setTextColor(getColor(R.color.warning));
             } else {
                 serverChip.setText(getString(R.string.chip_online, version));
-                serverChip.setTextColor(getColor(R.color.mint));
+                serverChip.setTextColor(getColor(R.color.accent));
             }
         });
     }

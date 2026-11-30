@@ -17,7 +17,7 @@
         android:id="@+id/row_tick"
         android:layout_width="36dp"
         android:layout_height="wrap_content"
-        android:textColor="@color/mint"
+        android:textColor="@color/accent"
         android:textSize="@dimen/text_subtitle" />
 
     <LinearLayout

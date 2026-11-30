@@ -4,7 +4,7 @@
         <item name="android:fontFamily">sans</item>
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowNoTitle">true</item>
-        <item name="android:colorAccent">@color/mint</item>
+        <item name="android:colorAccent">@color/accent</item>
         <!-- The screen gradient belongs to the window, not to each activity's root view:
              drawing it in both places filled every pixel twice on every frame. As the
              window background it also paints during the launch, before the first layout. -->
@@ -29,7 +29,7 @@
         <item name="android:layout_marginTop">@dimen/space_xl</item>
         <item name="android:letterSpacing">0.08</item>
         <item name="android:textAllCaps">true</item>
-        <item name="android:textColor">@color/mint</item>
+        <item name="android:textColor">@color/accent</item>
         <item name="android:textSize">@dimen/text_label</item>
     </style>
 

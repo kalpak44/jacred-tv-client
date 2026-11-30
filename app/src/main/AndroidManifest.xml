@@ -32,6 +32,8 @@
       declarations those queries come back empty on a modern device and no player is offered.
     -->
     <queries>
+        <!-- The tvhome launcher, whose wallpapers every screen is drawn over (see Glass). -->
+        <package android:name="com.mihir.tvhome" />
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:mimeType="video/*" />

@@ -8,7 +8,7 @@
     </item>
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#2A2413" />
+            <solid android:color="#26F7C948" />
             <corners android:radius="@dimen/radius" />
             <stroke android:width="@dimen/outline" android:color="@color/update" />
         </shape>

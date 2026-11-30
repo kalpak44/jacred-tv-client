@@ -71,6 +71,7 @@ public class DetailActivity extends Activity {
         super.onCreate(savedInstanceState);
         Ui.fullScreen(this);
         setContentView(R.layout.activity_detail);
+        Glass.apply(this);
 
         prefs = new Prefs(this);
         server = new TorrServer(prefs);
