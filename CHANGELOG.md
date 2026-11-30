@@ -6,6 +6,13 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.4.0]
+
+- Frosted-glass look matching the tvhome launcher: every screen sits on the launcher's
+  current wallpaper, blurred, with translucent panels and a white focus
+- Recently watched keeps one card per title; playing another release of the same movie
+  replaces its card instead of adding one
+
 ## [1.3.2]
 
 - merged Gradle Android plugin patch update
