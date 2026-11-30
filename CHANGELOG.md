@@ -6,6 +6,10 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.4.5]
+
+- The settings button on the home screen is no longer cropped when focused
+
 ## [1.4.4]
 
 - Buttons on the detail and releases screens are no longer cut off at the bottom
