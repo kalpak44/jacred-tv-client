@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Marks a card's poster, whose picture becomes the backdrop while the card has focus. -->
+    <item name="glass_poster" type="id" />
+    <!-- The backdrop a window is showing or fading to, so the next fade starts from it. -->
+    <item name="glass_backdrop" type="id" />
+</resources>

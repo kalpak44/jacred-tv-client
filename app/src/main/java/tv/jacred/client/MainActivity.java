@@ -99,6 +99,19 @@ public class MainActivity extends Activity {
             }
             return false;
         });
+        // The grid keeps focus while its selection moves, so focus alone never reports it.
+        grid.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
+                if (grid.hasFocus()) {
+                    Glass.hover(MainActivity.this, view);
+                }
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> parent) {
+            }
+        });
         grid.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
