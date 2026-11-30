@@ -392,7 +392,7 @@ public class MainActivity extends Activity {
                     if (index == 0) {
                         replay(entry);
                     } else {
-                        history.remove(entry.magnet);
+                        history.remove(entry);
                         showHistory();
                     }
                     return true;

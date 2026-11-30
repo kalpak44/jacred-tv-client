@@ -6,7 +6,10 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-/** The recently opened torrents, shown on the home screen so a rewatch is two clicks. */
+/**
+ * The recently watched titles, shown on the home screen so a rewatch is two clicks. One entry
+ * per title: playing another release of the same movie replaces it rather than adding a card.
+ */
 final class History {
     private static final int LIMIT = 30;
 
@@ -35,6 +38,22 @@ final class History {
             return json;
         }
 
+        /**
+         * Whether both entries are the same title, whatever the release. The TMDB poster is the
+         * identity when both have one (every release opened from a TMDB title carries it, and
+         * it tells apart two films with one name); the title is the fallback for a free-text
+         * search, and the same magnet is always the same title.
+         */
+        boolean sameTitle(Entry other) {
+            if (magnet.equals(other.magnet)) {
+                return true;
+            }
+            if (!poster.isEmpty() && !other.poster.isEmpty()) {
+                return poster.equals(other.poster);
+            }
+            return !title.isEmpty() && title.equalsIgnoreCase(other.title);
+        }
+
         private static Entry fromJson(JSONObject json) {
             return new Entry(
                     json.optString("title", ""),
@@ -58,7 +77,7 @@ final class History {
             for (int i = 0; i < array.length(); i++) {
                 JSONObject item = array.optJSONObject(i);
                 if (item != null) {
-                    entries.add(Entry.fromJson(item));
+                    add(entries, Entry.fromJson(item));
                 }
             }
         } catch (Exception ignored) {
@@ -67,24 +86,36 @@ final class History {
         return entries;
     }
 
-    /** Moves this torrent to the front, replacing any earlier entry for the same magnet. */
+    /** Moves this title to the front, replacing any earlier entry for it, whichever release. */
     void remember(Entry entry) {
-        List<Entry> entries = all();
         List<Entry> kept = new ArrayList<>();
         kept.add(entry);
-        for (Entry old : entries) {
-            if (!old.magnet.equals(entry.magnet) && kept.size() < LIMIT) {
-                kept.add(old);
+        for (Entry old : all()) {
+            if (kept.size() < LIMIT) {
+                add(kept, old);
             }
         }
         save(kept);
     }
 
-    /** Removes one torrent from the strip, leaving the rest in order. */
-    void remove(String magnet) {
+    /**
+     * Appends unless the list, newest first, already holds this title. Reading through it also
+     * folds the duplicates that history saved before entries were one per title.
+     */
+    private static void add(List<Entry> entries, Entry entry) {
+        for (Entry existing : entries) {
+            if (existing.sameTitle(entry)) {
+                return;
+            }
+        }
+        entries.add(entry);
+    }
+
+    /** Removes one title from the strip, every release of it, leaving the rest in order. */
+    void remove(Entry removed) {
         List<Entry> kept = new ArrayList<>();
         for (Entry entry : all()) {
-            if (!entry.magnet.equals(magnet)) {
+            if (!entry.sameTitle(removed)) {
                 kept.add(entry);
             }
         }
