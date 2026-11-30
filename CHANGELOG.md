@@ -6,6 +6,10 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.4.4]
+
+- Buttons on the detail and releases screens are no longer cut off at the bottom
+
 ## [1.4.3]
 
 - Posters on the recently-watched and title cards have rounded top corners
