@@ -11,7 +11,8 @@ import java.util.List;
  * per title: playing another release of the same movie replaces it rather than adding a card.
  */
 final class History {
-    private static final int LIMIT = 30;
+    /** Cards on the strip. Playing an eleventh title drops the oldest. */
+    private static final int LIMIT = 10;
 
     static final class Entry {
         final String title;
@@ -74,7 +75,7 @@ final class History {
         List<Entry> entries = new ArrayList<>();
         try {
             JSONArray array = new JSONArray(prefs.get(Prefs.HISTORY, "[]"));
-            for (int i = 0; i < array.length(); i++) {
+            for (int i = 0; i < array.length() && entries.size() < LIMIT; i++) {
                 JSONObject item = array.optJSONObject(i);
                 if (item != null) {
                     add(entries, Entry.fromJson(item));
