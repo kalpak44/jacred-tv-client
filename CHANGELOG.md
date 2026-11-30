@@ -6,6 +6,10 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.5.1]
+
+- Release rows scrolled up the list no longer draw over the filters and result count
+
 ## [1.5.0]
 
 - The background follows focus: a focused poster card fades it to that poster, blurred,
