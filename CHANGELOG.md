@@ -6,6 +6,11 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.5.0]
+
+- The background follows focus: a focused poster card fades it to that poster, blurred,
+  and the launcher's wallpaper comes back when focus leaves the posters
+
 ## [1.4.5]
 
 - The settings button on the home screen is no longer cropped when focused
