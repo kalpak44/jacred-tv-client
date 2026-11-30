@@ -12,8 +12,10 @@ import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.TransitionDrawable;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.widget.AbsListView;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.ScrollView;
 
 import java.io.InputStream;
@@ -83,8 +85,9 @@ final class Glass {
     private static Drawable backdrop(Activity activity, Bitmap bitmap) {
         Drawable photo = new BitmapDrawable(activity.getResources(), bitmap);
         // Darker at the top (titles) and bottom, lighter in the middle, as on the launcher.
+        // Light enough that the photo still reads as the launcher's, not as a dark gradient.
         Drawable scrim = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                new int[]{0xCC000000, 0x8C000000, 0xB3000000});
+                new int[]{0x99000000, 0x4D000000, 0x80000000});
         return new LayerDrawable(new Drawable[]{photo, scrim});
     }
 
@@ -140,8 +143,9 @@ final class Glass {
     }
 
     /**
-     * Small controls (buttons, chips, cards) grow a little while focused. Lists, grids,
-     * scrollers and text fields do not: scaling a whole list would move every row in it.
+     * Small controls (buttons, chips) grow a little while focused. Lists, grids, scrollers and
+     * text fields do not: scaling a whole list would move every row in it. Nor does anything
+     * inside a scroller, which clips the grown edge; its white ring already marks focus.
      */
     private static void liftOnFocus(Activity activity) {
         final int maxWidth = activity.getResources().getDisplayMetrics().widthPixels / 3;
@@ -162,6 +166,11 @@ final class Glass {
         }
         if (view.getWidth() > maxWidth) {
             return false;
+        }
+        for (ViewParent p = view.getParent(); p != null; p = p.getParent()) {
+            if (p instanceof AbsListView || p instanceof ScrollView || p instanceof HorizontalScrollView) {
+                return false;
+            }
         }
         // Let the lift draw over its neighbours instead of being cut off by the row.
         if (view.getParent() instanceof ViewGroup) {
