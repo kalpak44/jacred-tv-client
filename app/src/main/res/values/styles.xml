@@ -10,6 +10,15 @@
              window background it also paints during the launch, before the first layout. -->
         <item name="android:windowBackground">@drawable/screen_background</item>
         <item name="android:windowLightStatusBar">false</item>
+        <item name="android:buttonStyle">@style/TvButton</item>
+    </style>
+
+    <!-- The framework button raises a shadow on focus and press. Under translucent glass the
+         shadow shows through, and a scroller clips it into a cut-off bottom edge; the
+         launcher draws no shadows at all. -->
+    <style name="TvButton" parent="android:style/Widget.Material.Button">
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
     </style>
 
     <!-- The title of a screen. One per screen, and nothing else uses this size. -->

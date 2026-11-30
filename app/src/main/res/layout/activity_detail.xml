@@ -76,9 +76,12 @@
             android:scrollbars="none"
             android:visibility="gone">
 
+            <!-- Not baseline-aligned: the Watch label's ▶ moves its baseline, which pushed
+                 every other button down until the scroller cut off its bottom edge. -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:baselineAligned="false"
                 android:orientation="horizontal">
 
                 <Button
