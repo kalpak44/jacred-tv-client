@@ -6,6 +6,11 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.4.2]
+
+- The wallpaper behind every screen is dimmed less, so it reads as the launcher's photo
+- A focused card in a scrolling row is no longer cut off at its edges
+
 ## [1.4.1]
 
 - Recently watched holds the ten latest titles; an eleventh drops the oldest
