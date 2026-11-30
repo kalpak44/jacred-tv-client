@@ -11,6 +11,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.TransitionDrawable;
 import android.graphics.Outline;
+import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewOutlineProvider;
 import android.widget.ImageView;
@@ -283,9 +284,31 @@ final class Glass {
         // Let the lift draw past its row and the screen's margins instead of being cut off.
         // Every ancestor clips to its own bounds and padding, not just the parent.
         for (ViewParent p = view.getParent(); p instanceof ViewGroup; p = p.getParent()) {
-            ((ViewGroup) p).setClipChildren(false);
-            ((ViewGroup) p).setClipToPadding(false);
+            ViewGroup group = (ViewGroup) p;
+            group.setClipChildren(false);
+            group.setClipToPadding(false);
+            keepScrollersClipped(group);
         }
         return true;
+    }
+
+    /**
+     * A view is clipped to its bounds by its parent, so unclipping a container also unclips its
+     * direct children. For a list or scroller that would let rows scrolled out of it draw over
+     * the screen around it; pin its clip to its own bounds instead.
+     */
+    private static void keepScrollersClipped(ViewGroup group) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            boolean scrolls = child instanceof AbsListView || child instanceof ScrollView
+                    || child instanceof HorizontalScrollView;
+            if (!scrolls || child.getTag(R.id.glass_clip) != null) {
+                continue;
+            }
+            child.setTag(R.id.glass_clip, Boolean.TRUE);
+            child.setClipBounds(new Rect(0, 0, child.getWidth(), child.getHeight()));
+            child.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop,
+                    oldRight, oldBottom) -> v.setClipBounds(new Rect(0, 0, right - left, bottom - top)));
+        }
     }
 }

@@ -4,4 +4,6 @@
     <item name="glass_poster" type="id" />
     <!-- The backdrop a window is showing or fading to, so the next fade starts from it. -->
     <item name="glass_backdrop" type="id" />
+    <!-- Marks a scroller whose clip Glass pinned, so the pin is added only once. -->
+    <item name="glass_clip" type="id" />
 </resources>
