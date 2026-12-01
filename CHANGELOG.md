@@ -6,6 +6,10 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.5.2]
+
+- merge gradle-wrapper 9.9.2 to 9.9.3
+
 ## [1.5.1]
 
 - Release rows scrolled up the list no longer draw over the filters and result count
