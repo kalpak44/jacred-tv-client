@@ -6,6 +6,10 @@ tag, so keep this a flat `## [X.Y.Z]` list — it inserts above the first such
 heading, and a different structure either breaks the insert or gets corrupted by
 it.
 
+## [1.5.3]
+
+- gradle-wrapper 9.9.3 -> 9.9.4 patch bump merged
+
 ## [1.5.2]
 
 - merge gradle-wrapper 9.9.2 to 9.9.3
