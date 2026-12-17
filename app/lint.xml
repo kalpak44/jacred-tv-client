@@ -18,12 +18,6 @@
         <ignore path="src/main/AndroidManifest.xml" />
     </issue>
 
-    <!-- The banner is a 320x180 TV launcher banner, not an icon; the 200x200 advice for
-         vector icons does not apply. -->
-    <issue id="VectorRaster" severity="ignore">
-        <ignore path="src/main/res/drawable/app_banner.xml" />
-    </issue>
-
     <!-- The dialog's FrameLayout is what centres the card on screen; it is not redundant. -->
     <issue id="UselessParent" severity="ignore">
         <ignore path="src/main/res/layout/dialog_tv.xml" />
