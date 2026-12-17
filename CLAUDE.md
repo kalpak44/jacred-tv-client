@@ -6,7 +6,7 @@ Before committing anything, read [Commits](#commits).
 
 **JacRed TV** is a native Android TV torrent-streaming client for a Xiaomi Mi
 Box 4. It searches jac.red, streams the chosen release through TorrServer, and
-hands the stream to an installed video player. It is intended to be operated
+plays the stream in its built-in player or hands it to an installed one. It is intended to be operated
 with a TV remote, not a touchscreen.
 
 Flow: **browse** (TMDB titles) → **releases** (jac.red, with filters) →
@@ -23,10 +23,11 @@ and `HttpURLConnection` — so Gradle never needs to resolve external artifacts.
 | `ReleasesActivity` | jac.red releases for one title, with quality/HDR/codec/60fps/sort chips |
 | `DetailActivity` | Adds the magnet to TorrServer, lists files, plays them |
 | `SettingsActivity` | jac.red URL, TorrServer URL and credentials, TMDB key/URLs, default player, **Check for updates** |
+| `PlayerActivity` | The built-in player, offered first in both player pickers: the torrent's other videos as Up next, embedded and `.srt` subtitles, audio tracks, resume points |
 
 ### Code map
 
-Four activities and seventeen helpers, all in `tv.jacred.client`. The project
+Five activities and eighteen helpers, all in `tv.jacred.client`. The project
 sets `android.useAndroidX=false`, so the activities extend plain
 `android.app.Activity`, not `AppCompatActivity`, and no helper subclasses a
 framework type at all. Reach for a framework API, never an AndroidX one.
@@ -43,7 +44,8 @@ framework type at all. Reach for a framework API, never an AndroidX one.
 | `Prefs` | Every setting, over `SharedPreferences` |
 | `History` | Recently-watched list, persisted through `Prefs` |
 | `Filters` | Quality/HDR/codec/60fps/sort state, applied to a release list |
-| `Players` | Discovers installed video players and hands a stream to one |
+| `Players` | Discovers installed video players and hands a stream to one; `BUILT_IN` marks the built-in player as the choice |
+| `Look` | The launcher's drawing primitives for screens built in code (the player) |
 | `Updates` | Reads the newest GitHub release, compares versions, downloads and installs the APK |
 | `UpdatePrompt` | The modal behind both ways into an update — the banner and the Settings button |
 | `Locales` | Applies the chosen interface language by wrapping each activity's base context |
@@ -80,6 +82,12 @@ Android replaces an installed app only when the new APK carries the same signatu
 `release.yml` signs every release with one long-lived key held in `homelab-infra` as
 `ANDROID_KEYSTORE_BASE64`. A build installed from `assembleDebug` is signed with the local
 debug key instead and cannot be updated by a release — it has to be uninstalled once.
+
+**The built-in player never seeks in place.** The Mi Box's Amlogic player accepts `seekTo` on a
+playing network stream and never completes it, and the stuck player then blocks the app and holds
+its hardware decoder until the box reboots. A jump therefore reopens the stream and seeks before
+`start()`, which lands in a fraction of a second; nothing asks the player for its position while a
+jump is pending.
 
 Useful facts learned from the live APIs: `info.quality` is often wrong (1080p
 releases reported as 480), so resolution comes from the ffprobe video stream when
