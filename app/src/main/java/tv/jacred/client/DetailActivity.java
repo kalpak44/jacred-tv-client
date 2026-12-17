@@ -364,17 +364,14 @@ public class DetailActivity extends Activity {
         }
 
         final List<Players.Player> players = Players.installed(this);
-        if (players.isEmpty()) {
-            launch(file, "");
-            return;
-        }
         TvDialog picker = TvDialog.create(this, getString(R.string.dialog_pick_player),
                 file.name());
+        picker.add(getString(R.string.player_builtin), getString(R.string.player_builtin_hint), null);
         for (Players.Player player : players) {
             picker.add(player.label, player.packageName, null);
         }
         picker.onPick(index -> {
-            launch(file, players.get(index).packageName);
+            launch(file, index == 0 ? Players.BUILT_IN : players.get(index - 1).packageName);
             return true;
         }).show();
     }
@@ -397,8 +394,12 @@ public class DetailActivity extends Activity {
                     }
                     hash = freshHash;
                     try {
-                        Players.play(this, server.streamUrl(hash, file), title, packageName,
-                                "video/*");
+                        if (Players.BUILT_IN.equals(packageName)) {
+                            playBuiltIn(file);
+                        } else {
+                            Players.play(this, server.streamUrl(hash, file), title, packageName,
+                                    "video/*");
+                        }
                     } catch (Exception e) {
                         Toast.makeText(this, getString(R.string.status_play_failed,
                                 Ui.message(e)), Toast.LENGTH_LONG).show();
@@ -409,6 +410,35 @@ public class DetailActivity extends Activity {
                     markWatched(file.id);
                     showStatus();
                 });
+    }
+
+    /**
+     * Starts the built-in player on {@code file}, with the torrent's other videos queued after
+     * it as Up next and its .srt files offered as subtitles.
+     */
+    private void playBuiltIn(TorrFile file) {
+        ArrayList<String> urls = new ArrayList<>(), names = new ArrayList<>();
+        ArrayList<String> subUrls = new ArrayList<>(), subNames = new ArrayList<>();
+        ArrayList<Integer> ids = new ArrayList<>();
+        for (TorrFile f : files) {
+            if (f.isVideo()) {
+                urls.add(server.streamUrl(hash, f));
+                names.add(f.name());
+                ids.add(f.id);
+            } else if (f.name().toLowerCase(java.util.Locale.ROOT).endsWith(".srt")) {
+                subUrls.add(server.streamUrl(hash, f));
+                subNames.add(f.name());
+            }
+        }
+        startActivity(new android.content.Intent(this, PlayerActivity.class)
+                .putStringArrayListExtra(PlayerActivity.EXTRA_QUEUE, urls)
+                .putStringArrayListExtra(PlayerActivity.EXTRA_NAMES, names)
+                .putIntegerArrayListExtra(PlayerActivity.EXTRA_FILE_IDS, ids)
+                .putStringArrayListExtra(PlayerActivity.EXTRA_SUBS, subNames)
+                .putStringArrayListExtra(PlayerActivity.EXTRA_SUB_URLS, subUrls)
+                .putExtra(PlayerActivity.EXTRA_INDEX, Math.max(0, ids.indexOf(file.id)))
+                .putExtra(PlayerActivity.EXTRA_FOLDER, title)
+                .putExtra(PlayerActivity.EXTRA_HASH, hash));
     }
 
     /** Plays the first unwatched video in TorrServer's order — the next episode of a season. */

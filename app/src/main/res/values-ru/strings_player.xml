@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="player_builtin">Встроенный плеер</string>
+    <string name="player_builtin_hint">Играет прямо здесь, в стиле главного экрана, со следующими сериями торрента</string>
+    <string name="player_cant_play">Этот плеер не может открыть файл. Нажмите OK, чтобы выбрать другой</string>
+    <string name="player_tracks_hint">↑  АУДИО И СУБТИТРЫ  ·  ↓  ПЕРЕМОТКА</string>
+    <string name="player_scrub_hint">← →  СДВИГ  ·  OK  ПЕРЕЙТИ  ·  НАЗАД  ОТМЕНА</string>
+    <string name="player_remaining">−%1$s   ·   закончится в %2$s</string>
+    <string name="player_up_next">ДАЛЕЕ</string>
+    <string name="player_up_next_keys">OK — смотреть сейчас · Назад — остановить</string>
+    <string name="player_subtitles">СУБТИТРЫ</string>
+    <string name="player_audio_tracks">АУДИО</string>
+    <string name="player_off">Выкл.</string>
+    <string name="player_track_n">Дорожка %1$d</string>
+    <string name="player_subtitle_file">Субтитры</string>
+</resources>

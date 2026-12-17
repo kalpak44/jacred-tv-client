@@ -22,6 +22,12 @@ final class Players {
         }
     }
 
+    /**
+     * Stored as the chosen player for {@link PlayerActivity}. It cannot collide with a real
+     * package: {@link #installed} never lists this app, and no package name holds a slash.
+     */
+    static final String BUILT_IN = "tv.jacred.client/built-in";
+
     private Players() {
     }
 

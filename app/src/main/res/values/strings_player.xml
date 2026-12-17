@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The built-in player (PlayerActivity) and its entry in the player pickers. -->
+<resources>
+    <string name="player_builtin">Built-in player</string>
+    <string name="player_builtin_hint">Plays here, styled like the home screen, with the torrent\'s other episodes up next</string>
+    <string name="player_cant_play">This player can\'t play the file. Press OK to choose another player</string>
+    <string name="player_tracks_hint">↑  AUDIO &amp; SUBTITLES  ·  ↓  SCRUB</string>
+    <string name="player_scrub_hint">← →  MOVE  ·  OK  JUMP  ·  BACK  CANCEL</string>
+    <string name="player_remaining">−%1$s   ·   ends %2$s</string>
+    <string name="player_up_next">UP NEXT</string>
+    <string name="player_up_next_keys">OK to play now · Back to stop</string>
+    <string name="player_subtitles">SUBTITLES</string>
+    <string name="player_audio_tracks">AUDIO</string>
+    <string name="player_off">Off</string>
+    <string name="player_track_n">Track %1$d</string>
+    <string name="player_subtitle_file">Subtitles</string>
+    <string name="player_eyebrow" translatable="false">%1$s  ·  %2$s</string>
+    <string name="player_row_checked" translatable="false">✓   %1$s</string>
+    <string name="player_row" translatable="false">"      %1$s"</string>
+</resources>

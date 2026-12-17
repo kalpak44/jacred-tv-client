@@ -85,6 +85,14 @@
             android:exported="false"
             android:screenOrientation="landscape" />
 
+        <!-- The built-in player; chosen in Settings instead of handing the stream to another app. -->
+        <activity
+            android:name=".PlayerActivity"
+            android:exported="false"
+            android:screenOrientation="landscape"
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|uiMode|density" />
+
         <!--
           stateAlwaysHidden, like MainActivity: the screen opens with a text field focused,
           and the system otherwise raises the keyboard for it unasked. The leanback keyboard

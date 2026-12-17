@@ -251,6 +251,8 @@ public class SettingsActivity extends Activity {
         final List<String> labels = new ArrayList<>();
         packages.add("");
         labels.add(getString(R.string.player_always_ask));
+        packages.add(Players.BUILT_IN);
+        labels.add(getString(R.string.player_builtin));
         for (Players.Player player : players) {
             packages.add(player.packageName);
             labels.add(player.label);

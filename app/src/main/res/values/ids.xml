@@ -6,4 +6,6 @@
     <item name="glass_backdrop" type="id" />
     <!-- Marks a scroller whose clip Glass pinned, so the pin is added only once. -->
     <item name="glass_clip" type="id" />
+    <!-- Marks the player's track row holding the current choice, so focus starts there. -->
+    <item name="player_checked" type="id" />
 </resources>
