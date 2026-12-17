@@ -13,4 +13,9 @@
     <string name="player_off">Выкл.</string>
     <string name="player_track_n">Дорожка %1$d</string>
     <string name="player_subtitle_file">Субтитры</string>
+    <string name="player_menu_hint">Выберите\nстрелками</string>
+    <string name="player_menu_tracks">Аудио и субтитры</string>
+    <string name="player_start_over">С начала</string>
+    <string name="player_next_video">Следующее видео</string>
+    <string name="player_open_elsewhere">Открыть в другом приложении</string>
 </resources>

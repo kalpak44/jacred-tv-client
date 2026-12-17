@@ -19,6 +19,8 @@ import java.util.concurrent.Executors;
  */
 final class Look {
     static final int INK = 0xFF111111;
+    // Destructive actions, as on the launcher and in the system's own dialogs.
+    static final int RED = 0xFFFF453A;
     static final Handler MAIN = new Handler(Looper.getMainLooper());
     static final ExecutorService IO = Executors.newSingleThreadExecutor(Ui.threadFactory("player"));
 
