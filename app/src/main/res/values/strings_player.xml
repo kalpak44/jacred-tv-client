@@ -4,7 +4,7 @@
     <string name="player_builtin">Built-in player</string>
     <string name="player_builtin_hint">Plays here, styled like the home screen, with the torrent\'s other episodes up next</string>
     <string name="player_cant_play">This player can\'t play the file. Press OK to choose another player</string>
-    <string name="player_tracks_hint">↑  AUDIO &amp; SUBTITLES  ·  ↓  SCRUB</string>
+    <string name="player_tracks_hint">HOLD OK  MORE  ·  ↓  SCRUB</string>
     <string name="player_scrub_hint">← →  MOVE  ·  OK  JUMP  ·  BACK  CANCEL</string>
     <string name="player_remaining">−%1$s   ·   ends %2$s</string>
     <string name="player_up_next">UP NEXT</string>
