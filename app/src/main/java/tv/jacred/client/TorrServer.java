@@ -143,6 +143,17 @@ final class TorrServer {
         return indexes;
     }
 
+    /**
+     * The streams of one file as ffprobe sees them (GET /ffp/&lt;hash&gt;/&lt;id&gt;): their order
+     * matches the tracks the player reports, and unlike the player they carry each track's own
+     * title — a dub studio, "Forced", "SDH".
+     */
+    JSONArray probe(String hash, int fileIndex) throws Exception {
+        JSONObject json = new JSONObject(Http.get(base + "/ffp/" + hash + "/" + fileIndex, user, pass));
+        JSONArray streams = json.optJSONArray("streams");
+        return streams == null ? new JSONArray() : streams;
+    }
+
     String streamUrl(String hash, TorrFile file) {
         String name;
         try {

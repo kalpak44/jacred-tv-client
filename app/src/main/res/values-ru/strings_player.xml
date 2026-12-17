@@ -18,4 +18,6 @@
     <string name="player_start_over">С начала</string>
     <string name="player_next_video">Следующее видео</string>
     <string name="player_open_elsewhere">Открыть в другом приложении</string>
+    <string name="player_audio">Аудио</string>
+    <string name="player_subtitles_option">Субтитры</string>
 </resources>

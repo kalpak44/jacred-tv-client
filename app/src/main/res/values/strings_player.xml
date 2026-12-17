@@ -22,4 +22,6 @@
     <string name="player_start_over">Start over</string>
     <string name="player_next_video">Next video</string>
     <string name="player_open_elsewhere">Open in another app</string>
+    <string name="player_audio">Audio</string>
+    <string name="player_subtitles_option">Subtitles</string>
 </resources>
