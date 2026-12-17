@@ -11,6 +11,9 @@
         <item name="android:windowBackground">@drawable/screen_background</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:buttonStyle">@style/TvButton</item>
+        <!-- Screens open and close in place: the system's slide and fade flickered over the
+             wallpaper, which every screen shares anyway. -->
+        <item name="android:windowAnimationStyle">@null</item>
     </style>
 
     <!-- The framework button raises a shadow on focus and press. Under translucent glass the

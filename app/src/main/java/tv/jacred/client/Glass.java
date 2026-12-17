@@ -9,12 +9,10 @@ import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
-import android.graphics.drawable.TransitionDrawable;
 import android.graphics.Outline;
 import android.graphics.Rect;
 import android.view.View;
 import android.view.ViewOutlineProvider;
-import android.widget.ImageView;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.widget.AbsListView;
@@ -22,17 +20,14 @@ import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.ScrollView;
 
-import android.os.Handler;
-import android.os.Looper;
-import android.util.LruCache;
 
 import java.io.InputStream;
 
 /**
  * The tvhome launcher's frosted-glass look. Every window's background is the photo the home
  * screen is showing, blurred and dimmed, and small controls lift slightly when they take focus,
- * as the launcher's pills do. While a poster card has focus, its poster, blurred, takes the
- * wallpaper's place, and the wallpaper fades back once focus leaves the posters.
+ * as the launcher's pills do. The backdrop never changes or fades while a screen is open:
+ * swapping it for the focused poster and crossfading on every screen read as flicker.
  *
  * <p>The launcher names its current photo in the intent that starts this app; the photo itself
  * is read from the launcher's own assets, so this app ships no images. Without the launcher the
@@ -48,17 +43,10 @@ final class Glass {
     private static final int BLUR_RADIUS = 8;
     private static final float LIFT = 1.06f;
 
-    /** Focus has to rest this long before the backdrop follows it, so scrolling stays cheap. */
-    private static final long HOVER_DELAY_MS = 180;
-    private static final int FADE_MS = 450;
 
     /** One blurred photo per process, so moving between screens never decodes it again. */
     private static String cachedName;
     private static Bitmap cached;
-    /** Blurred posters by source bitmap: the loader's cache hands back the same instance. */
-    private static final LruCache<Bitmap, Bitmap> POSTERS = new LruCache<>(24);
-    private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private static Runnable pendingHover;
 
     private Glass() {
     }
@@ -75,96 +63,19 @@ final class Glass {
     static void apply(Activity activity) {
         liftOnFocus(activity);
         final String name = new Prefs(activity).get(Prefs.WALLPAPER, DEFAULT_WALLPAPER);
-        if (cached != null && name.equals(cachedName)) {
-            Drawable wall = backdrop(activity, cached);
-            activity.getWindow().getDecorView().setTag(R.id.glass_backdrop, wall);
-            activity.getWindow().setBackgroundDrawable(wall);
-            return;
-        }
-        final Context app = activity.getApplicationContext();
-        Ui.background(activity, () -> load(app, name), (bitmap, error) -> {
-            if (bitmap == null) {
-                return; // no launcher, or no such photo: the theme's gradient stays
-            }
-            cached = bitmap;
-            cachedName = name;
-            fadeTo(activity, backdrop(activity, bitmap));
-        });
-    }
-
-    /**
-     * Follows focus to {@code focused}: a card carrying a tagged poster, or a list whose selected
-     * row does. Anything else brings the wallpaper back. A card whose poster has not loaded yet
-     * leaves the backdrop as it is rather than flashing the wallpaper.
-     */
-    static void hover(final Activity activity, View focused) {
-        if (pendingHover != null) {
-            MAIN.removeCallbacks(pendingHover);
-        }
-        final View target = focused instanceof AbsListView
-                ? ((AbsListView) focused).getSelectedView() : focused;
-        pendingHover = () -> {
-            pendingHover = null;
-            if (activity.isFinishing() || activity.isDestroyed()) {
-                return;
-            }
-            ImageView poster = target == null ? null : findPoster(target);
-            if (poster == null) {
-                if (cached != null) {
-                    fadeTo(activity, backdrop(activity, cached));
-                }
-                return;
-            }
-            if (!(poster.getDrawable() instanceof BitmapDrawable)) {
-                return;
-            }
-            Bitmap source = ((BitmapDrawable) poster.getDrawable()).getBitmap();
-            if (source == null) {
-                return;
-            }
-            Bitmap blurred = POSTERS.get(source);
-            if (blurred == null) {
-                // A portrait poster stretched to the screen's shape: once blurred only its
-                // colours are left, and those survive the stretch.
-                blurred = blur(Bitmap.createScaledBitmap(source, BLUR_WIDTH, BLUR_WIDTH * 9 / 16, true));
-                POSTERS.put(source, blurred);
-            }
-            fadeTo(activity, backdrop(activity, blurred));
-        };
-        MAIN.postDelayed(pendingHover, HOVER_DELAY_MS);
-    }
-
-    private static ImageView findPoster(View view) {
-        if (view instanceof ImageView && view.getTag(R.id.glass_poster) != null) {
-            return (ImageView) view;
-        }
-        if (view instanceof ViewGroup && !(view instanceof AbsListView)) {
-            ViewGroup group = (ViewGroup) view;
-            for (int i = 0; i < group.getChildCount(); i++) {
-                ImageView found = findPoster(group.getChildAt(i));
-                if (found != null) {
-                    return found;
-                }
+        if (cached == null || !name.equals(cachedName)) {
+            // Loaded here rather than in the background: it is an eighth-size decode and a
+            // 192-pixel blur, and loading it late meant the gradient showed first, then the photo.
+            try {
+                cached = load(activity.getApplicationContext(), name);
+                cachedName = name;
+            } catch (Exception e) {
+                cached = null; // no launcher, or no such photo: the theme's gradient stays
             }
         }
-        return null;
-    }
-
-    /** Crossfades the window from whatever backdrop it shows (or is fading to) to {@code to}. */
-    private static void fadeTo(Activity activity, Drawable to) {
-        View decor = activity.getWindow().getDecorView();
-        Object current = decor.getTag(R.id.glass_backdrop);
-        Drawable from = current instanceof Drawable ? (Drawable) current : decor.getBackground();
-        decor.setTag(R.id.glass_backdrop, to);
-        if (from == null) {
-            activity.getWindow().setBackgroundDrawable(to);
-            return;
+        if (cached != null) {
+            activity.getWindow().setBackgroundDrawable(backdrop(activity, cached));
         }
-        // From the last target, never from a running fade: nesting fades would grow forever.
-        TransitionDrawable fade = new TransitionDrawable(new Drawable[]{from, to});
-        fade.setCrossFadeEnabled(true);
-        activity.getWindow().setBackgroundDrawable(fade);
-        fade.startTransition(FADE_MS);
     }
 
     private static Drawable backdrop(Activity activity, Bitmap bitmap) {
@@ -246,14 +157,13 @@ final class Glass {
                     if (newFocus != null && liftable(newFocus, maxWidth)) {
                         newFocus.animate().scaleX(LIFT).scaleY(LIFT).setDuration(200).start();
                     }
-                    hover(activity, newFocus);
                 });
     }
 
     /**
      * Rounds a card's poster at the top, concentric with the card around it: the card's radius
      * less the inset. The outline runs past the bottom edge, so the bottom corners stay square
-     * where the poster meets the title. Also marks it as the card's picture for {@link #hover}.
+     * where the poster meets the title.
      */
     static void roundTop(View poster) {
         final float radius = poster.getResources().getDimension(R.dimen.radius)
@@ -266,7 +176,6 @@ final class Glass {
             }
         });
         poster.setClipToOutline(true);
-        poster.setTag(R.id.glass_poster, Boolean.TRUE);
     }
 
     private static boolean liftable(View view, int maxWidth) {

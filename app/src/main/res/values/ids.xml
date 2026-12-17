@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Marks a card's poster, whose picture becomes the backdrop while the card has focus. -->
-    <item name="glass_poster" type="id" />
-    <!-- The backdrop a window is showing or fading to, so the next fade starts from it. -->
-    <item name="glass_backdrop" type="id" />
     <!-- Marks a scroller whose clip Glass pinned, so the pin is added only once. -->
     <item name="glass_clip" type="id" />
     <!-- Marks the player's track row holding the current choice, so focus starts there. -->
